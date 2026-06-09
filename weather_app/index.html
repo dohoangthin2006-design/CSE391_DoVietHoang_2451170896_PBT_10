@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Weather App</title>
+    <style>
+      .hidden {
+        display: none;
+      }
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .history-item {
+        cursor: pointer;
+        color: blue;
+        text-decoration: underline;
+        margin-right: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Nhập tọa độ hoặc tên (vd: Hanoi)"
+      />
+      <button id="search-btn">Tìm</button>
+
+      <div id="history-container" style="margin-top: 10px"></div>
+
+      <div id="loading" class="hidden">
+        <div class="spinner"></div>
+        <p>Đang tải dữ liệu thời tiết...</p>
+      </div>
+
+      <div id="weather-info" class="hidden">
+        <h2 id="info-city"></h2>
+        <p>Nhiệt độ: <span id="info-temp"></span>°C</p>
+        <p>Độ ẩm: <span id="info-humidity"></span>%</p>
+        <p>Trạng thái: <span id="info-desc"></span></p>
+      </div>
+
+      <div id="error-message" class="hidden" style="color: red"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
