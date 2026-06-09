@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Infinite Scroll Gallery</title>
+    <style>
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .photo-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background: #ddd;
+        display: block;
+        cursor: pointer;
+      }
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+      }
+      .hidden {
+        display: none !important;
+      }
+      #load-trigger {
+        text-align: center;
+        padding: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid" id="gallery-grid"></div>
+    <div id="load-trigger">⏳ Đang tải thêm ảnh...</div>
+
+    <div
+      id="lightbox"
+      class="lightbox hidden"
+      onclick="this.classList.add('hidden')"
+    >
+      <img id="lightbox-img" src="" alt="Large size" />
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
